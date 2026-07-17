@@ -2,28 +2,32 @@
 <testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-07-13T20:22:24 IST" name="Default suite" finished-at="2026-07-13T20:22:34 IST" duration-ms="10073">
+  <suite started-at="2026-07-18T04:43:19 IST" name="Default suite" finished-at="2026-07-18T04:43:30 IST" duration-ms="11284">
     <groups>
     </groups>
-    <test started-at="2026-07-13T20:22:24 IST" name="Default test" finished-at="2026-07-13T20:22:34 IST" duration-ms="10073">
+    <test started-at="2026-07-18T04:43:19 IST" name="Default test" finished-at="2026-07-18T04:43:30 IST" duration-ms="11284">
       <class name="tests.CreateContactTest">
-        <test-method signature="createContact()[pri:1, instance:tests.CreateContactTest@4ce7fffa]" started-at="2026-07-13T20:22:24 IST" name="createContact" finished-at="2026-07-13T20:22:28 IST" duration-ms="4052" status="PASS">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.CreateContactTest@3eb738bb]" started-at="2026-07-18T04:43:18 IST" name="setUp" finished-at="2026-07-18T04:43:19 IST" duration-ms="399" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="createContact()[pri:1, instance:tests.CreateContactTest@3eb738bb]" started-at="2026-07-18T04:43:19 IST" name="createContact" finished-at="2026-07-18T04:43:24 IST" duration-ms="5111" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- createContact -->
-        <test-method signature="getAllContacts()[pri:2, instance:tests.CreateContactTest@4ce7fffa]" started-at="2026-07-13T20:22:28 IST" name="getAllContacts" finished-at="2026-07-13T20:22:29 IST" duration-ms="1308" status="PASS">
+        <test-method signature="getAllContacts()[pri:2, instance:tests.CreateContactTest@3eb738bb]" started-at="2026-07-18T04:43:24 IST" name="getAllContacts" finished-at="2026-07-18T04:43:26 IST" duration-ms="1538" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- getAllContacts -->
-        <test-method signature="updateContact()[pri:3, instance:tests.CreateContactTest@4ce7fffa]" started-at="2026-07-13T20:22:29 IST" name="updateContact" finished-at="2026-07-13T20:22:30 IST" duration-ms="1315" status="PASS">
+        <test-method signature="updateContact()[pri:3, instance:tests.CreateContactTest@3eb738bb]" started-at="2026-07-18T04:43:26 IST" name="updateContact" finished-at="2026-07-18T04:43:27 IST" duration-ms="1518" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- updateContact -->
-        <test-method signature="patchContact()[pri:4, instance:tests.CreateContactTest@4ce7fffa]" started-at="2026-07-13T20:22:30 IST" name="patchContact" finished-at="2026-07-13T20:22:31 IST" duration-ms="1033" status="PASS">
+        <test-method signature="patchContact()[pri:4, instance:tests.CreateContactTest@3eb738bb]" started-at="2026-07-18T04:43:27 IST" name="patchContact" finished-at="2026-07-18T04:43:29 IST" duration-ms="1534" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- patchContact -->
-        <test-method signature="deleteContact()[pri:5, instance:tests.CreateContactTest@4ce7fffa]" started-at="2026-07-13T20:22:31 IST" name="deleteContact" finished-at="2026-07-13T20:22:34 IST" duration-ms="2323" status="PASS">
+        <test-method signature="deleteContact()[pri:5, instance:tests.CreateContactTest@3eb738bb]" started-at="2026-07-18T04:43:29 IST" name="deleteContact" finished-at="2026-07-18T04:43:30 IST" duration-ms="1530" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- deleteContact -->

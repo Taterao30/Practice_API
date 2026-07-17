@@ -5,7 +5,11 @@
     <classes>
       <class name="tests.CreateContactTest">
         <methods>
+          <include name="patchContact"/>
+          <include name="deleteContact"/>
           <include name="createContact"/>
+          <include name="updateContact"/>
+          <include name="getAllContacts"/>
         </methods>
       </class> <!-- tests.CreateContactTest -->
     </classes>

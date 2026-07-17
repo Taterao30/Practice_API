@@ -1,42 +1,76 @@
 package utils;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Properties;
+
 import endpoints.ContactEndpoints;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import io.restassured.response.Response;
 
 public class TokenManager {
 
-    private static String token;
+	private static String token;
 
-    public static String getToken() {
+	public static String getToken() {
 
-        if(token==null) {
+		if (token == null) {
 
-            token = RestAssured
+			// Create Properties object
+			Properties properties = new Properties();
 
-                    .given()
+			try (InputStream input = TokenManager.class.getClassLoader().getResourceAsStream("config.properties")) {
 
-                    .contentType(ContentType.JSON)
+				if (input == null) {
+					throw new RuntimeException("config.properties file not found.");
+				}
 
-                    .body("""
-                            {
-                              "email":"tateraog30@gmail.com",
-                              "password":"Sg@2025easy@#123456"
-                            }
-                            """)
+				properties.load(input);
 
-                    .when()
+			} catch (IOException e) {
+				throw new RuntimeException("Unable to read config.properties", e);
+			}
 
-                    .post(ContactEndpoints.LOGIN)
+			// Read username & password
+			String username = properties.getProperty("username");
+			String password = properties.getProperty("password");
 
-                    .jsonPath()
+			// Create Login Payload
+			Map<String, String> loginBody = new HashMap<>();
 
-                    .getString("token");
+			loginBody.put("email", username);
+			loginBody.put("password", password);
 
-        }
+			// Generate Token
+			Response response = RestAssured
 
-        return token;
+					.given()
 
-    }
+					.contentType(ContentType.JSON)
 
+					.body(loginBody)
+
+					.when()
+
+					.post(ContactEndpoints.LOGIN);
+
+			// Print response for debugging
+			response.then().log().all();
+
+			// Validate Login
+			if (response.statusCode() != 200) {
+
+				throw new RuntimeException("Token Generation Failed.\nStatus Code : " + response.statusCode()
+						+ "\nResponse : " + response.asString());
+			}
+
+			// Extract Token
+			token = response.jsonPath().getString("token");
+		}
+
+		return token;
+	}
 }
